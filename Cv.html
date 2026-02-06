@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jana's Portfolio</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+    body { background:#f5f7fa; color:#333; scroll-behavior:smooth; }
+
+    .container { max-width:1000px; margin:0 auto; }
+
+    /* Header / Hero */
+    header {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color:white;
+      text-align:center;
+      padding:60px 20px 40px 20px;
+      position:relative;
+    }
+    header img {
+      width:150px; height:150px; border-radius:50%; border:4px solid white;
+      object-fit:cover; margin-bottom:20px; animation: float 4s ease-in-out infinite;
+    }
+    header h1 { font-size:36px; font-weight:600; margin-bottom:10px; }
+
+    /* Bio box */
+    .bio-box {
+      background: rgba(255,255,255,0.15);
+      display:inline-block;
+      padding:20px 30px;
+      border-radius:16px;
+      margin-bottom:20px;
+    }
+    .bio-box p {
+      font-size:18px; line-height:1.6; max-width:600px; margin:0 auto;
+    }
+
+    /* Skills as bars */
+    .skills-hero {
+      margin:20px 0;
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:15px;
+    }
+    .skill-bar {
+      background: #e0e7ff;
+      border-radius:10px;
+      width:180px; height:28px;
+      overflow:hidden; margin-bottom:10px; position:relative;
+    }
+    .skill-bar .fill {
+      background: rgba(255,255,255,0.7);
+      height:100%; line-height:28px;
+      font-weight:500; text-align:center;
+      color:#333; width:0; transition:width 1.5s ease;
+    }
+
+    header a {
+      display:inline-block; padding:12px 28px;
+      background:white; color:#667eea; font-weight:500;
+      border-radius:8px; text-decoration:none; transition: background 0.3s, transform 0.2s;
+      margin-top:15px;
+    }
+    header a:hover { background:#e0e7ff; transform:translateY(-3px); }
+
+    /* Sections */
+    section { padding:60px 20px; opacity:0; transform:translateY(40px); transition:all 0.8s ease; }
+    section.visible { opacity:1; transform:translateY(0); }
+    section h2 {
+      font-size:26px; margin-bottom:20px; color:#764ba2; position:relative;
+    }
+    section h2::after {
+      content:""; width:60px; height:3px; background:#667eea; position:absolute; bottom:-5px; left:0;
+    }
+
+    /* Contact */
+    .contact { text-align:center; }
+    .contact a {
+      display:inline-block; padding:10px 20px; margin-top:10px;
+      background:#764ba2; color:white; border-radius:6px;
+      text-decoration:none; font-weight:500; transition: background 0.3s;
+    }
+    .contact a:hover { background:#667eea; }
+
+    /* Footer */
+    footer { text-align:center; padding:20px; background:#f0f0f0; font-size:14px; color:#555; }
+
+    /* Animations */
+    @keyframes float { 0%{transform:translateY(0);} 50%{transform:translateY(-8px);} 100%{transform:translateY(0);} }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Hero/Header -->
+  <header>
+    <img src="hpolina-kondrashova-fhrWAh2HMnM-unsplash.jpg" alt="Profile Picture">
+    <h1>Jana</h1>
+
+    <!-- Bio Box -->
+    <div class="bio-box">
+      <p>I’m a passionate computer science student who loves exploring ideas and working on projects. I enjoy teamwork, problem-solving, and learning by doing.</p>
+    </div>
+
+    <!-- Skills -->
+    <div class="skills-hero">
+      <div class="skill-bar"><div class="fill" data-width="90%">HTML</div></div>
+      <div class="skill-bar"><div class="fill" data-width="85%">Python</div></div>
+      <div class="skill-bar"><div class="fill" data-width="80%">CSS</div></div>
+      <div class="skill-bar"><div class="fill" data-width="75%">MySQL</div></div>
+      <div class="skill-bar"><div class="fill" data-width="70%">Java</div></div>
+    </div>
+
+    <a href="#contact">Contact Me</a>
+  </header>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="contact">
+      <a href="mailto:janaeid469@gmail.com">Email Me</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    © 2026 • Personal Portfolio
+  </footer>
+
+</div>
+
+<!-- JS -->
+<script>
+  // Fade in sections
+  const sections = document.querySelectorAll('section');
+  const revealOnScroll = () => {
+    sections.forEach(sec => {
+      const top = sec.getBoundingClientRect().top;
+      if(top < window.innerHeight - 100){
+        sec.classList.add('visible');
+      }
+    });
+  };
+  window.addEventListener('scroll', revealOnScroll);
+  window.addEventListener('load', revealOnScroll);
+
+  // Animate skill bars
+  const fills = document.querySelectorAll('.fill');
+  window.addEventListener('load', () => {
+    fills.forEach(fill => {
+      fill.style.width = fill.getAttribute('data-width');
+    });
+  });
+</script>
+
+</body>
+</html>
